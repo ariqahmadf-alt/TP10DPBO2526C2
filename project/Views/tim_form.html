@@ -1,0 +1,43 @@
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Skuad Peserta</span>
+        <h1>{{FORM_TITLE}}</h1>
+        <p class="subtitle">{{FORM_SUBTITLE}}</p>
+    </div>
+    <a href="index.php?entity=tim" class="btn btn-ghost">&larr; Kembali ke Daftar</a>
+</section>
+
+<section class="card form-card">
+    <form method="POST" action="{{FORM_ACTION}}" novalidate>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="nama_tim" class="form-label">Nama Tim</label>
+                <input type="text" id="nama_tim" name="nama_tim" value="{{NAMA_TIM}}" class="input{{CLS_NAMA_TIM}}" placeholder="Contoh: Garuda Vanguards" maxlength="100" required>
+                {{ERR_NAMA_TIM}}
+            </div>
+
+            <div class="form-group">
+                <label for="tag_tim" class="form-label">Tag Tim (2–10 huruf/angka)</label>
+                <input type="text" id="tag_tim" name="tag_tim" value="{{TAG_TIM}}" class="input input-upper{{CLS_TAG_TIM}}" placeholder="Contoh: GVG" maxlength="10" required>
+                {{ERR_TAG_TIM}}
+            </div>
+
+            <div class="form-group">
+                <label for="kapten" class="form-label">Nama Kapten</label>
+                <input type="text" id="kapten" name="kapten" value="{{KAPTEN}}" class="input{{CLS_KAPTEN}}" placeholder="Contoh: Raka Pratama" maxlength="100" required>
+                {{ERR_KAPTEN}}
+            </div>
+
+            <div class="form-group">
+                <label for="asal_kota" class="form-label">Asal Kota</label>
+                <input type="text" id="asal_kota" name="asal_kota" value="{{ASAL_KOTA}}" class="input{{CLS_ASAL_KOTA}}" placeholder="Contoh: Bandung" maxlength="80" required>
+                {{ERR_ASAL_KOTA}}
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">{{SUBMIT_LABEL}}</button>
+            <a href="index.php?entity=tim" class="btn btn-ghost">Batal</a>
+        </div>
+    </form>
+</section>

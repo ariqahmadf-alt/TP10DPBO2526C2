@@ -1,0 +1,53 @@
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Turnamen</span>
+        <h1>{{FORM_TITLE}}</h1>
+        <p class="subtitle">{{FORM_SUBTITLE}}</p>
+    </div>
+    <a href="index.php?entity=turnamen" class="btn btn-ghost">&larr; Kembali ke Daftar</a>
+</section>
+
+<section class="card form-card">
+    <form method="POST" action="{{FORM_ACTION}}" novalidate>
+        <div class="form-grid">
+            <div class="form-group full-width">
+                <label for="nama_turnamen" class="form-label">Nama Turnamen</label>
+                <input type="text" id="nama_turnamen" name="nama_turnamen" value="{{NAMA_TURNAMEN}}" class="input{{CLS_NAMA_TURNAMEN}}" placeholder="Contoh: Nusantara Valorant Masters 2027" maxlength="120" required>
+                {{ERR_NAMA_TURNAMEN}}
+            </div>
+
+            <div class="form-group">
+                <label for="id_game" class="form-label">Cabang Game</label>
+                <select id="id_game" name="id_game" class="input{{CLS_ID_GAME}}" required>
+                    {{GAME_OPTIONS}}
+                </select>
+                {{ERR_ID_GAME}}
+            </div>
+
+            <div class="form-group">
+                <label for="hadiah" class="form-label">Total Hadiah (Rp)</label>
+                <input type="number" id="hadiah" name="hadiah" value="{{HADIAH}}" class="input{{CLS_HADIAH}}" placeholder="Contoh: 150000000" min="0" step="1" required>
+                {{ERR_HADIAH}}
+            </div>
+
+            <div class="form-group">
+                <label for="tanggal" class="form-label">Tanggal Pelaksanaan</label>
+                <input type="date" id="tanggal" name="tanggal" value="{{TANGGAL}}" class="input{{CLS_TANGGAL}}" required>
+                {{ERR_TANGGAL}}
+            </div>
+
+            <div class="form-group">
+                <label for="status" class="form-label">Status Turnamen</label>
+                <select id="status" name="status" class="input{{CLS_STATUS}}" required>
+                    {{STATUS_OPTIONS}}
+                </select>
+                {{ERR_STATUS}}
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">{{SUBMIT_LABEL}}</button>
+            <a href="index.php?entity=turnamen" class="btn btn-ghost">Batal</a>
+        </div>
+    </form>
+</section>

@@ -1,0 +1,49 @@
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Registrasi Peserta</span>
+        <h1>{{FORM_TITLE}}</h1>
+        <p class="subtitle">{{FORM_SUBTITLE}}</p>
+    </div>
+    <a href="index.php?entity=pendaftaran" class="btn btn-ghost">&larr; Kembali ke Daftar</a>
+</section>
+
+<section class="card form-card">
+    <form method="POST" action="{{FORM_ACTION}}" novalidate>
+        <div class="form-grid">
+            <div class="form-group full-width">
+                <label for="id_turnamen" class="form-label">Turnamen</label>
+                <select id="id_turnamen" name="id_turnamen" class="input{{CLS_ID_TURNAMEN}}" required>
+                    {{TURNAMEN_OPTIONS}}
+                </select>
+                {{ERR_ID_TURNAMEN}}
+            </div>
+
+            <div class="form-group full-width">
+                <label for="id_tim" class="form-label">Tim Esports</label>
+                <select id="id_tim" name="id_tim" class="input{{CLS_ID_TIM}}" required>
+                    {{TIM_OPTIONS}}
+                </select>
+                {{ERR_ID_TIM}}
+            </div>
+
+            <div class="form-group">
+                <label for="status_bayar" class="form-label">Status Pembayaran</label>
+                <select id="status_bayar" name="status_bayar" class="input{{CLS_STATUS_BAYAR}}" required>
+                    {{STATUS_OPTIONS}}
+                </select>
+                {{ERR_STATUS_BAYAR}}
+            </div>
+
+            <div class="form-group">
+                <label for="tanggal_daftar" class="form-label">Tanggal Pendaftaran</label>
+                <input type="date" id="tanggal_daftar" name="tanggal_daftar" value="{{TANGGAL_DAFTAR}}" class="input{{CLS_TANGGAL_DAFTAR}}" required>
+                {{ERR_TANGGAL_DAFTAR}}
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">{{SUBMIT_LABEL}}</button>
+            <a href="index.php?entity=pendaftaran" class="btn btn-ghost">Batal</a>
+        </div>
+    </form>
+</section>

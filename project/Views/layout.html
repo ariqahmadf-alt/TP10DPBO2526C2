@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{TITLE}}</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="index.php?entity=turnamen" class="brand">
+                <span class="brand-mark">EH</span>
+                <span class="brand-text">
+                    <span class="brand-name">Esports Hub</span>
+                    <span class="brand-sub">Tournament Manager</span>
+                </span>
+            </a>
+
+            <nav class="nav" aria-label="Navigasi Utama">
+                <a href="index.php?entity=turnamen" class="nav-link {{NAV_TURNAMEN}}">Turnamen</a>
+                <a href="index.php?entity=game" class="nav-link {{NAV_GAME}}">Game</a>
+                <a href="index.php?entity=tim" class="nav-link {{NAV_TIM}}">Tim</a>
+                <a href="index.php?entity=pendaftaran" class="nav-link {{NAV_PENDAFTARAN}}">Pendaftaran</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        {{FLASH_MESSAGE}}
+        {{CONTENT}}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>Esports Hub &bull; PHP Native MVVM (Pure HTML View)</span>
+            <span>TP10 DPBO &copy; {{YEAR}}</span>
+        </div>
+    </footer>
+</body>
+</html>

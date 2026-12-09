@@ -1,0 +1,57 @@
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Registrasi Peserta</span>
+        <h1>Daftar Pendaftaran Turnamen</h1>
+        <p class="subtitle">Pantau tim yang mendaftar ke tiap turnamen beserta status pembayaran registrasinya.</p>
+    </div>
+    <a href="index.php?entity=pendaftaran&action=create" class="btn btn-primary">+ Daftarkan Tim</a>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-label">Total Pendaftaran</span>
+        <span class="stat-value">{{TOTAL_PENDAFTARAN}}</span>
+    </div>
+    <div class="stat-card accent-emerald">
+        <span class="stat-label">Lunas</span>
+        <span class="stat-value">{{TOTAL_LUNAS}}</span>
+    </div>
+    <div class="stat-card accent-amber">
+        <span class="stat-label">Menunggu Bayar</span>
+        <span class="stat-value">{{TOTAL_MENUNGGU}}</span>
+    </div>
+    <div class="stat-card accent-rose">
+        <span class="stat-label">Dibatalkan</span>
+        <span class="stat-value">{{TOTAL_DIBATALKAN}}</span>
+    </div>
+</section>
+
+<section class="card">
+    <div class="toolbar">
+        <form method="GET" action="index.php" class="search-form">
+            <input type="hidden" name="entity" value="pendaftaran">
+            <input type="text" name="q" value="{{SEARCH_QUERY}}" placeholder="Cari turnamen, game, tim, tag, atau status bayar..." class="input search-input">
+            <button type="submit" class="btn btn-secondary">Cari</button>
+            {{RESET_SEARCH_LINK}}
+        </form>
+        <span class="result-meta">Menampilkan <strong>{{RESULT_COUNT}}</strong> data</span>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th class="col-num">#</th>
+                    <th>Turnamen &amp; Game</th>
+                    <th>Tim &amp; Kapten</th>
+                    <th>Tanggal Daftar</th>
+                    <th>Status Bayar</th>
+                    <th class="col-actions">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{TABLE_ROWS}}
+            </tbody>
+        </table>
+    </div>
+</section>

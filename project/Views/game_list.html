@@ -1,0 +1,57 @@
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Katalog Cabang</span>
+        <h1>Daftar Game Esports</h1>
+        <p class="subtitle">Master data judul game, genre, platform, dan publisher yang digunakan dalam turnamen.</p>
+    </div>
+    <a href="index.php?entity=game&action=create" class="btn btn-primary">+ Tambah Game</a>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-label">Total Game</span>
+        <span class="stat-value">{{TOTAL_GAME}}</span>
+    </div>
+    <div class="stat-card accent-cyan">
+        <span class="stat-label">Platform PC</span>
+        <span class="stat-value">{{TOTAL_PC}}</span>
+    </div>
+    <div class="stat-card accent-violet">
+        <span class="stat-label">Platform Mobile</span>
+        <span class="stat-value">{{TOTAL_MOBILE}}</span>
+    </div>
+    <div class="stat-card accent-emerald">
+        <span class="stat-label">Variasi Genre</span>
+        <span class="stat-value">{{TOTAL_GENRE}}</span>
+    </div>
+</section>
+
+<section class="card">
+    <div class="toolbar">
+        <form method="GET" action="index.php" class="search-form">
+            <input type="hidden" name="entity" value="game">
+            <input type="text" name="q" value="{{SEARCH_QUERY}}" placeholder="Cari nama game, genre, platform, atau publisher..." class="input search-input">
+            <button type="submit" class="btn btn-secondary">Cari</button>
+            {{RESET_SEARCH_LINK}}
+        </form>
+        <span class="result-meta">Menampilkan <strong>{{RESULT_COUNT}}</strong> data</span>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th class="col-num">#</th>
+                    <th>Game &amp; Publisher</th>
+                    <th>Genre</th>
+                    <th>Platform</th>
+                    <th>Digunakan</th>
+                    <th class="col-actions">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{TABLE_ROWS}}
+            </tbody>
+        </table>
+    </div>
+</section>

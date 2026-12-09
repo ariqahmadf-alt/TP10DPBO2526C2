@@ -1,0 +1,53 @@
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Skuad Peserta</span>
+        <h1>Daftar Tim Esports</h1>
+        <p class="subtitle">Kelola roster tim, tag singkat, kapten, dan asal kota tim yang berkompetisi.</p>
+    </div>
+    <a href="index.php?entity=tim&action=create" class="btn btn-primary">+ Tambah Tim</a>
+</section>
+
+<section class="stats-grid stats-grid-3">
+    <div class="stat-card">
+        <span class="stat-label">Total Tim Terdaftar</span>
+        <span class="stat-value">{{TOTAL_TIM}}</span>
+    </div>
+    <div class="stat-card accent-cyan">
+        <span class="stat-label">Tim Aktif di Turnamen</span>
+        <span class="stat-value">{{TIM_AKTIF}}</span>
+    </div>
+    <div class="stat-card accent-violet">
+        <span class="stat-label">Cakupan Kota</span>
+        <span class="stat-value">{{TOTAL_KOTA}}</span>
+    </div>
+</section>
+
+<section class="card">
+    <div class="toolbar">
+        <form method="GET" action="index.php" class="search-form">
+            <input type="hidden" name="entity" value="tim">
+            <input type="text" name="q" value="{{SEARCH_QUERY}}" placeholder="Cari nama tim, tag, kapten, atau asal kota..." class="input search-input">
+            <button type="submit" class="btn btn-secondary">Cari</button>
+            {{RESET_SEARCH_LINK}}
+        </form>
+        <span class="result-meta">Menampilkan <strong>{{RESULT_COUNT}}</strong> data</span>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th class="col-num">#</th>
+                    <th>Tim &amp; Tag</th>
+                    <th>Kapten</th>
+                    <th>Asal Kota</th>
+                    <th>Partisipasi</th>
+                    <th class="col-actions">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{TABLE_ROWS}}
+            </tbody>
+        </table>
+    </div>
+</section>

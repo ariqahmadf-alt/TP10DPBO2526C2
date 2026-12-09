@@ -1,0 +1,45 @@
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Cabang Game</span>
+        <h1>{{FORM_TITLE}}</h1>
+        <p class="subtitle">{{FORM_SUBTITLE}}</p>
+    </div>
+    <a href="index.php?entity=game" class="btn btn-ghost">&larr; Kembali ke Daftar</a>
+</section>
+
+<section class="card form-card">
+    <form method="POST" action="{{FORM_ACTION}}" novalidate>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="nama_game" class="form-label">Nama Game</label>
+                <input type="text" id="nama_game" name="nama_game" value="{{NAMA_GAME}}" class="input{{CLS_NAMA_GAME}}" placeholder="Contoh: Apex Legends" maxlength="100" required>
+                {{ERR_NAMA_GAME}}
+            </div>
+
+            <div class="form-group">
+                <label for="genre" class="form-label">Genre</label>
+                <input type="text" id="genre" name="genre" value="{{GENRE}}" class="input{{CLS_GENRE}}" placeholder="Contoh: Battle Royale, MOBA, Tactical FPS" maxlength="60" required>
+                {{ERR_GENRE}}
+            </div>
+
+            <div class="form-group">
+                <label for="platform" class="form-label">Platform</label>
+                <select id="platform" name="platform" class="input{{CLS_PLATFORM}}" required>
+                    {{PLATFORM_OPTIONS}}
+                </select>
+                {{ERR_PLATFORM}}
+            </div>
+
+            <div class="form-group">
+                <label for="publisher" class="form-label">Publisher</label>
+                <input type="text" id="publisher" name="publisher" value="{{PUBLISHER}}" class="input{{CLS_PUBLISHER}}" placeholder="Contoh: Electronic Arts" maxlength="100" required>
+                {{ERR_PUBLISHER}}
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">{{SUBMIT_LABEL}}</button>
+            <a href="index.php?entity=game" class="btn btn-ghost">Batal</a>
+        </div>
+    </form>
+</section>
