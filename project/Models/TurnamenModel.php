@@ -1,14 +1,17 @@
 <?php
+// Model untuk query CRUD tabel turnamen (berelasi ke game dan pendaftaran)
 
 class TurnamenModel
 {
     private PDO $db;
 
+    // Terima objek koneksi PDO dari router
     public function __construct(PDO $db)
     {
         $this->db = $db;
     }
 
+    // Ambil daftar turnamen + nama game + jumlah tim yang daftar
     public function getAll(string $search = ''): array
     {
         $sql = 'SELECT t.*, g.nama_game, g.platform, COUNT(p.id) AS jumlah_pendaftar
@@ -17,6 +20,7 @@ class TurnamenModel
                 LEFT JOIN pendaftaran p ON p.id_turnamen = t.id';
         $params = [];
 
+        // Filter pencarian berdasarkan nama turnamen, nama game, atau status
         if ($search !== '') {
             $sql .= ' WHERE t.nama_turnamen LIKE :q1 OR g.nama_game LIKE :q2 OR t.status LIKE :q3';
             $like = '%' . $search . '%';
@@ -34,6 +38,7 @@ class TurnamenModel
         return $stmt->fetchAll();
     }
 
+    // List turnamen sederhana untuk opsi dropdown di form pendaftaran
     public function getAllSimple(): array
     {
         $stmt = $this->db->query(
@@ -45,6 +50,7 @@ class TurnamenModel
         return $stmt->fetchAll();
     }
 
+    // Ambil detail satu turnamen beserta nama game-nya
     public function getById(int $id): ?array
     {
         $stmt = $this->db->prepare(
@@ -58,6 +64,7 @@ class TurnamenModel
         return $row ?: null;
     }
 
+    // Cek berapa pendaftaran yang terhubung ke turnamen ini sebelum dihapus
     public function countPendaftaran(int $id): int
     {
         $stmt = $this->db->prepare('SELECT COUNT(*) FROM pendaftaran WHERE id_turnamen = :id');
@@ -65,6 +72,7 @@ class TurnamenModel
         return (int) $stmt->fetchColumn();
     }
 
+    // Simpan turnamen baru ke database
     public function create(array $data): int
     {
         $stmt = $this->db->prepare(
@@ -81,6 +89,7 @@ class TurnamenModel
         return (int) $this->db->lastInsertId();
     }
 
+    // Perbarui data turnamen sesuai id
     public function update(int $id, array $data): bool
     {
         $stmt = $this->db->prepare(
@@ -102,12 +111,14 @@ class TurnamenModel
         ]);
     }
 
+    // Hapus turnamen (pendaftaran terkait otomatis ikut kehapus karena ON DELETE CASCADE)
     public function delete(int $id): bool
     {
         $stmt = $this->db->prepare('DELETE FROM turnamen WHERE id = :id');
         return $stmt->execute([':id' => $id]);
     }
 
+    // Hitung total turnamen, total hadiah, dan status aktif buat kartu statistik
     public function getSummary(): array
     {
         $stmt = $this->db->query(

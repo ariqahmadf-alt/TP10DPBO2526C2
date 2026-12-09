@@ -1,14 +1,17 @@
 <?php
+// Model untuk query CRUD tabel tim esports
 
 class TimModel
 {
     private PDO $db;
 
+    // Terima objek koneksi PDO dari router
     public function __construct(PDO $db)
     {
         $this->db = $db;
     }
 
+    // Ambil semua tim sekalian hitung jumlah turnamen yang diikuti
     public function getAll(string $search = ''): array
     {
         $sql = 'SELECT tm.*, COUNT(p.id) AS jumlah_turnamen
@@ -16,6 +19,7 @@ class TimModel
                 LEFT JOIN pendaftaran p ON p.id_tim = tm.id';
         $params = [];
 
+        // Filter kalau ada kata kunci pencarian
         if ($search !== '') {
             $sql .= ' WHERE tm.nama_tim LIKE :q1 OR tm.tag_tim LIKE :q2 OR tm.kapten LIKE :q3 OR tm.asal_kota LIKE :q4';
             $like = '%' . $search . '%';
@@ -34,12 +38,14 @@ class TimModel
         return $stmt->fetchAll();
     }
 
+    // List tim ringan untuk dropdown di form pendaftaran
     public function getAllSimple(): array
     {
         $stmt = $this->db->query('SELECT id, nama_tim, tag_tim, asal_kota FROM tim ORDER BY nama_tim ASC');
         return $stmt->fetchAll();
     }
 
+    // Ambil satu data tim berdasarkan id
     public function getById(int $id): ?array
     {
         $stmt = $this->db->prepare('SELECT * FROM tim WHERE id = :id');
@@ -48,6 +54,7 @@ class TimModel
         return $row ?: null;
     }
 
+    // Cek apakah nama tim sudah dipakai tim lain
     public function existsByNama(string $nama, ?int $excludeId = null): bool
     {
         if ($excludeId !== null) {
@@ -60,6 +67,7 @@ class TimModel
         return (int) $stmt->fetchColumn() > 0;
     }
 
+    // Cek apakah tag tim (misal GVG) sudah dipakai
     public function existsByTag(string $tag, ?int $excludeId = null): bool
     {
         if ($excludeId !== null) {
@@ -72,6 +80,7 @@ class TimModel
         return (int) $stmt->fetchColumn() > 0;
     }
 
+    // Hitung pendaftaran terkait supaya bisa kasih info saat tim dihapus
     public function countPendaftaran(int $id): int
     {
         $stmt = $this->db->prepare('SELECT COUNT(*) FROM pendaftaran WHERE id_tim = :id');
@@ -79,6 +88,7 @@ class TimModel
         return (int) $stmt->fetchColumn();
     }
 
+    // Tambah tim baru (tag otomatis diubah ke huruf kapital)
     public function create(array $data): int
     {
         $stmt = $this->db->prepare(
@@ -94,6 +104,7 @@ class TimModel
         return (int) $this->db->lastInsertId();
     }
 
+    // Update profil tim berdasarkan id
     public function update(int $id, array $data): bool
     {
         $stmt = $this->db->prepare(
@@ -113,12 +124,14 @@ class TimModel
         ]);
     }
 
+    // Hapus tim (pendaftaran milik tim ini ikut kehapus via ON DELETE CASCADE)
     public function delete(int $id): bool
     {
         $stmt = $this->db->prepare('DELETE FROM tim WHERE id = :id');
         return $stmt->execute([':id' => $id]);
     }
 
+    // Statistik total tim, kota unik, dan tim yang aktif ikut turnamen
     public function getSummary(): array
     {
         $stmt = $this->db->query(

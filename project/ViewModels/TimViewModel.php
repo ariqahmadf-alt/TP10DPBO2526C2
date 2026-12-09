@@ -1,4 +1,5 @@
 <?php
+// ViewModel untuk entitas Tim Esports: kelola CRUD tim, validasi tag unik, dan binding template
 
 require_once __DIR__ . '/BaseViewModel.php';
 
@@ -12,6 +13,7 @@ class TimViewModel extends BaseViewModel
         $this->model = $model;
     }
 
+    // Tampilkan halaman daftar tim beserta statistik total tim & cakupan kota
     public function index(string $search = ''): string
     {
         $search = trim($search);
@@ -31,11 +33,13 @@ class TimViewModel extends BaseViewModel
         return $this->renderPage('Daftar Tim — Esports Hub', 'tim', $content);
     }
 
+    // Tampilkan form tambah tim baru
     public function create(array $old = [], array $errors = []): string
     {
         return $this->renderForm('create', null, $old, $errors);
     }
 
+    // Tampilkan form ubah tim dengan data lama terisi
     public function edit(int $id, array $old = [], array $errors = []): string
     {
         $tim = $this->model->getById($id);
@@ -44,10 +48,12 @@ class TimViewModel extends BaseViewModel
             $this->redirect('tim');
         }
 
+        // Pakai inputan sebelumnya kalau baru gagal validasi
         $data = !empty($old) ? $old : $tim;
         return $this->renderForm('edit', $id, $data, $errors);
     }
 
+    // Validasi & simpan tim baru
     public function store(array $post): string
     {
         $data = $this->extractInput($post);
@@ -62,6 +68,7 @@ class TimViewModel extends BaseViewModel
         $this->redirect('tim');
     }
 
+    // Validasi & update profil tim
     public function update(int $id, array $post): string
     {
         $existing = $this->model->getById($id);
@@ -82,6 +89,7 @@ class TimViewModel extends BaseViewModel
         $this->redirect('tim');
     }
 
+    // Hapus tim beserta notifikasi kalau ada pendaftaran yang ikut terhapus
     public function delete(int $id): never
     {
         $tim = $this->model->getById($id);
@@ -90,6 +98,7 @@ class TimViewModel extends BaseViewModel
             $this->redirect('tim');
         }
 
+        // Cek pendaftaran terkait yang ikut terhapus otomatis lewat ON DELETE CASCADE
         $pendaftaranCount = $this->model->countPendaftaran($id);
         $this->model->delete($id);
 
@@ -105,6 +114,7 @@ class TimViewModel extends BaseViewModel
         $this->redirect('tim');
     }
 
+    // Ambil input form tim (tag langsung dijadikan huruf besar)
     private function extractInput(array $post): array
     {
         return [
@@ -115,6 +125,7 @@ class TimViewModel extends BaseViewModel
         ];
     }
 
+    // Validasi nama tim, format tag (2-10 alfanumerik), kapten, dan asal kota
     private function validate(array $data, ?int $excludeId = null): array
     {
         $errors = [];
@@ -150,6 +161,7 @@ class TimViewModel extends BaseViewModel
         return $errors;
     }
 
+    // Bind data form tambah/ubah tim ke tim_form.html
     private function renderForm(string $mode, ?int $id, array $data, array $errors): string
     {
         $isEdit = $mode === 'edit';
@@ -185,6 +197,7 @@ class TimViewModel extends BaseViewModel
         );
     }
 
+    // Susun baris tabel tim beserta tag monospace [TAG]
     private function buildTableRows(array $teams, string $search): string
     {
         if (empty($teams)) {

@@ -1,9 +1,11 @@
 <?php
+// ViewModel untuk entitas Turnamen: kelola daftar, form dropdown game, validasi, dan binding template
 
 require_once __DIR__ . '/BaseViewModel.php';
 
 class TurnamenViewModel extends BaseViewModel
 {
+    // Pilihan status turnamen sesuai kolom ENUM di database
     private const STATUSES = ['Pendaftaran', 'Berlangsung', 'Selesai'];
 
     private TurnamenModel $model;
@@ -16,6 +18,7 @@ class TurnamenViewModel extends BaseViewModel
         $this->gameModel = $gameModel;
     }
 
+    // Tampilkan halaman daftar turnamen + ringkasan prize pool & status
     public function index(string $search = ''): string
     {
         $search = trim($search);
@@ -36,11 +39,13 @@ class TurnamenViewModel extends BaseViewModel
         return $this->renderPage('Daftar Turnamen — Esports Hub', 'turnamen', $content);
     }
 
+    // Tampilkan form buat turnamen baru
     public function create(array $old = [], array $errors = []): string
     {
         return $this->renderForm('create', null, $old, $errors);
     }
 
+    // Tampilkan form edit turnamen berdasarkan id
     public function edit(int $id, array $old = [], array $errors = []): string
     {
         $turnamen = $this->model->getById($id);
@@ -49,10 +54,12 @@ class TurnamenViewModel extends BaseViewModel
             $this->redirect('turnamen');
         }
 
+        // Pertahankan isian user kalau habis gagal validasi
         $data = !empty($old) ? $old : $turnamen;
         return $this->renderForm('edit', $id, $data, $errors);
     }
 
+    // Validasi & simpan turnamen baru
     public function store(array $post): string
     {
         $data = $this->extractInput($post);
@@ -67,6 +74,7 @@ class TurnamenViewModel extends BaseViewModel
         $this->redirect('turnamen');
     }
 
+    // Validasi & update data turnamen
     public function update(int $id, array $post): string
     {
         $existing = $this->model->getById($id);
@@ -87,6 +95,7 @@ class TurnamenViewModel extends BaseViewModel
         $this->redirect('turnamen');
     }
 
+    // Hapus turnamen sekaligus beri info kalau ada pendaftaran yang ikut terhapus
     public function delete(int $id): never
     {
         $turnamen = $this->model->getById($id);
@@ -95,6 +104,7 @@ class TurnamenViewModel extends BaseViewModel
             $this->redirect('turnamen');
         }
 
+        // Hitung dulu pendaftaran yang bakal ikut kehapus (ON DELETE CASCADE) buat info di notifikasi
         $pendaftarCount = $this->model->countPendaftaran($id);
         $this->model->delete($id);
 
@@ -110,6 +120,7 @@ class TurnamenViewModel extends BaseViewModel
         $this->redirect('turnamen');
     }
 
+    // Ambil dan bersihkan input dari form turnamen
     private function extractInput(array $post): array
     {
         return [
@@ -121,6 +132,7 @@ class TurnamenViewModel extends BaseViewModel
         ];
     }
 
+    // Validasi semua field turnamen termasuk cek FK id_game di database
     private function validate(array $data): array
     {
         $errors = [];
@@ -156,6 +168,7 @@ class TurnamenViewModel extends BaseViewModel
         return $errors;
     }
 
+    // Siapkan opsi dropdown game & status lalu bind ke turnamen_form.html
     private function renderForm(string $mode, ?int $id, array $data, array $errors): string
     {
         $isEdit = $mode === 'edit';
@@ -213,6 +226,7 @@ class TurnamenViewModel extends BaseViewModel
         );
     }
 
+    // Rakit isi tabel turnamen dengan format rupiah, tanggal, dan badge status
     private function buildTableRows(array $turnamenList, string $search): string
     {
         if (empty($turnamenList)) {
@@ -261,6 +275,7 @@ class TurnamenViewModel extends BaseViewModel
         return $rows;
     }
 
+    // Tentukan warna badge untuk masing-masing status turnamen
     private function statusBadgeClass(string $status): string
     {
         return match ($status) {

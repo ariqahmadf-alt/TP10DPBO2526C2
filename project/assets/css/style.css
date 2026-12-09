@@ -1,7 +1,6 @@
-/* ==========================================================================
-   Esports Hub — Dark Neon Arena UI
-   ========================================================================== */
+/* Stylesheet utama Esports Hub — tema dark neon buat semua halaman */
 
+/* Variabel warna dan ukuran dasar biar gampang disesuaikan */
 :root {
     --bg-base: #090d16;
     --bg-surface: #111827;
@@ -59,7 +58,7 @@ body {
     padding: 0 1.25rem;
 }
 
-/* Topbar & Navigation */
+/* Header atas & menu navigasi */
 .topbar {
     position: sticky;
     top: 0;
@@ -149,14 +148,14 @@ body {
     box-shadow: inset 0 0 0 1px rgba(6, 182, 212, 0.4);
 }
 
-/* Main Content */
+/* Area konten utama */
 .main-content {
     flex: 1;
     padding-top: 2rem;
     padding-bottom: 3rem;
 }
 
-/* Page Header */
+/* Judul halaman & tombol tambah */
 .page-header {
     display: flex;
     align-items: flex-end;
@@ -189,7 +188,7 @@ body {
     font-size: 0.93rem;
 }
 
-/* Alerts */
+/* Banner notifikasi flash (sukses, peringatan, error) */
 .alert {
     display: flex;
     align-items: center;
@@ -237,7 +236,7 @@ body {
 }
 .alert-info .alert-dot { background: var(--cyan); }
 
-/* Summary Stat Cards */
+/* Kartu ringkasan statistik di bagian atas tabel */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -296,7 +295,7 @@ body {
     color: #67e8f9;
 }
 
-/* Cards */
+/* Container kartu tabel & form */
 .card {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
@@ -310,7 +309,7 @@ body {
     padding: 1.65rem;
 }
 
-/* Toolbar & Search */
+/* Bar pencarian & info jumlah data */
 .toolbar {
     display: flex;
     align-items: center;
@@ -343,7 +342,7 @@ body {
     color: var(--text-primary);
 }
 
-/* Table */
+/* Gaya tabel data */
 .table-wrap {
     overflow-x: auto;
     border-radius: var(--radius-md);
@@ -447,7 +446,7 @@ body {
     color: var(--text-secondary);
 }
 
-/* Badges */
+/* Badge status & platform */
 .badge {
     display: inline-flex;
     align-items: center;
@@ -495,7 +494,7 @@ body {
     border: 1px solid rgba(148, 163, 184, 0.25);
 }
 
-/* Buttons */
+/* Gaya tombol aksi */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -586,7 +585,7 @@ body {
     display: inline;
 }
 
-/* Forms */
+/* Gaya form tambah & ubah data */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -656,7 +655,7 @@ select.input option {
     border-top: 1px solid var(--border-subtle);
 }
 
-/* Footer */
+/* Footer bawah halaman */
 .footer {
     border-top: 1px solid var(--border-subtle);
     padding: 1.15rem 0;
@@ -673,7 +672,7 @@ select.input option {
     color: var(--text-muted);
 }
 
-/* Responsive */
+/* Penyesuaian tampilan layar tablet & HP */
 @media (max-width: 900px) {
     .stats-grid,
     .stats-grid-3 {

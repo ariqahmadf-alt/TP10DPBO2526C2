@@ -1,3 +1,4 @@
+<!-- Template form tambah & ubah data game (dipakai bareng untuk mode create dan edit) -->
 <section class="page-header">
     <div>
         <span class="eyebrow">Cabang Game</span>
@@ -7,6 +8,7 @@
     <a href="index.php?entity=game" class="btn btn-ghost">&larr; Kembali ke Daftar</a>
 </section>
 
+<!-- Form input data game -->
 <section class="card form-card">
     <form method="POST" action="{{FORM_ACTION}}" novalidate>
         <div class="form-grid">
@@ -37,6 +39,7 @@
             </div>
         </div>
 
+        <!-- Tombol simpan dan batal -->
         <div class="form-actions">
             <button type="submit" class="btn btn-primary">{{SUBMIT_LABEL}}</button>
             <a href="index.php?entity=game" class="btn btn-ghost">Batal</a>

@@ -1,9 +1,11 @@
 <?php
+// ViewModel untuk entitas Pendaftaran: menghubungkan tim dengan turnamen dan memantau status bayar
 
 require_once __DIR__ . '/BaseViewModel.php';
 
 class PendaftaranViewModel extends BaseViewModel
 {
+    // Pilihan status pembayaran sesuai ENUM di database
     private const STATUS_BAYAR = ['Lunas', 'Menunggu', 'Dibatalkan'];
 
     private PendaftaranModel $model;
@@ -21,6 +23,7 @@ class PendaftaranViewModel extends BaseViewModel
         $this->timModel = $timModel;
     }
 
+    // Tampilkan daftar pendaftaran lengkap dengan rekap status bayar
     public function index(string $search = ''): string
     {
         $search = trim($search);
@@ -41,11 +44,13 @@ class PendaftaranViewModel extends BaseViewModel
         return $this->renderPage('Pendaftaran Turnamen — Esports Hub', 'pendaftaran', $content);
     }
 
+    // Tampilkan form pendaftaran tim ke turnamen
     public function create(array $old = [], array $errors = []): string
     {
         return $this->renderForm('create', null, $old, $errors);
     }
 
+    // Tampilkan form edit pendaftaran berdasarkan id
     public function edit(int $id, array $old = [], array $errors = []): string
     {
         $item = $this->model->getById($id);
@@ -54,10 +59,12 @@ class PendaftaranViewModel extends BaseViewModel
             $this->redirect('pendaftaran');
         }
 
+        // Pakai inputan lama kalau sebelumnya gagal validasi
         $data = !empty($old) ? $old : $item;
         return $this->renderForm('edit', $id, $data, $errors);
     }
 
+    // Validasi & simpan pendaftaran baru
     public function store(array $post): string
     {
         $data = $this->extractInput($post);
@@ -72,6 +79,7 @@ class PendaftaranViewModel extends BaseViewModel
         $this->redirect('pendaftaran');
     }
 
+    // Validasi & update data pendaftaran
     public function update(int $id, array $post): string
     {
         $existing = $this->model->getById($id);
@@ -92,6 +100,7 @@ class PendaftaranViewModel extends BaseViewModel
         $this->redirect('pendaftaran');
     }
 
+    // Hapus data pendaftaran
     public function delete(int $id): never
     {
         $item = $this->model->getById($id);
@@ -105,6 +114,7 @@ class PendaftaranViewModel extends BaseViewModel
         $this->redirect('pendaftaran');
     }
 
+    // Ambil dan bersihkan input dari form pendaftaran
     private function extractInput(array $post): array
     {
         return [
@@ -115,6 +125,7 @@ class PendaftaranViewModel extends BaseViewModel
         ];
     }
 
+    // Validasi pilihan turnamen, tim, duplikasi pasangan, status bayar, dan tanggal
     private function validate(array $data, ?int $excludeId = null): array
     {
         $errors = [];
@@ -137,6 +148,7 @@ class PendaftaranViewModel extends BaseViewModel
             $validTim = true;
         }
 
+        // Cek kombinasi turnamen + tim biar satu tim ga bisa daftar ganda di turnamen yang sama
         if ($validTurnamen && $validTim) {
             if ($this->model->existsPair((int) $data['id_turnamen'], (int) $data['id_tim'], $excludeId)) {
                 $errors['id_tim'] = 'Tim ini sudah terdaftar pada turnamen tersebut.';
@@ -156,6 +168,7 @@ class PendaftaranViewModel extends BaseViewModel
         return $errors;
     }
 
+    // Bangun dropdown turnamen & tim lalu bind ke pendaftaran_form.html
     private function renderForm(string $mode, ?int $id, array $data, array $errors): string
     {
         $isEdit = $mode === 'edit';
@@ -220,6 +233,7 @@ class PendaftaranViewModel extends BaseViewModel
         );
     }
 
+    // Rakit baris tabel pendaftaran dengan info turnamen, game, tim, dan badge status bayar
     private function buildTableRows(array $list, string $search): string
     {
         if (empty($list)) {
@@ -267,6 +281,7 @@ class PendaftaranViewModel extends BaseViewModel
         return $rows;
     }
 
+    // Tentukan warna badge berdasarkan status pembayaran
     private function statusBadgeClass(string $status): string
     {
         return match ($status) {

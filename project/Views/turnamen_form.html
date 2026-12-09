@@ -1,3 +1,4 @@
+<!-- Template form tambah & ubah turnamen (dropdown game & error di-bind oleh TurnamenViewModel) -->
 <section class="page-header">
     <div>
         <span class="eyebrow">Turnamen</span>
@@ -7,6 +8,7 @@
     <a href="index.php?entity=turnamen" class="btn btn-ghost">&larr; Kembali ke Daftar</a>
 </section>
 
+<!-- Form input turnamen (validasi ditangani di server lewat TurnamenViewModel) -->
 <section class="card form-card">
     <form method="POST" action="{{FORM_ACTION}}" novalidate>
         <div class="form-grid">
@@ -45,6 +47,7 @@
             </div>
         </div>
 
+        <!-- Tombol simpan dan batal -->
         <div class="form-actions">
             <button type="submit" class="btn btn-primary">{{SUBMIT_LABEL}}</button>
             <a href="index.php?entity=turnamen" class="btn btn-ghost">Batal</a>

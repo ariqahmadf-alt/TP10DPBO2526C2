@@ -1,3 +1,4 @@
+<!-- Template form daftar & ubah registrasi tim ke turnamen (di-bind oleh PendaftaranViewModel) -->
 <section class="page-header">
     <div>
         <span class="eyebrow">Registrasi Peserta</span>
@@ -7,6 +8,7 @@
     <a href="index.php?entity=pendaftaran" class="btn btn-ghost">&larr; Kembali ke Daftar</a>
 </section>
 
+<!-- Form pendaftaran tim ke turnamen -->
 <section class="card form-card">
     <form method="POST" action="{{FORM_ACTION}}" novalidate>
         <div class="form-grid">
@@ -41,6 +43,7 @@
             </div>
         </div>
 
+        <!-- Tombol simpan dan batal -->
         <div class="form-actions">
             <button type="submit" class="btn btn-primary">{{SUBMIT_LABEL}}</button>
             <a href="index.php?entity=pendaftaran" class="btn btn-ghost">Batal</a>

@@ -1,9 +1,11 @@
 <?php
+// ViewModel untuk entitas Game: ngatur state list/form, validasi, dan binding ke Views/game_*.html
 
 require_once __DIR__ . '/BaseViewModel.php';
 
 class GameViewModel extends BaseViewModel
 {
+    // Daftar pilihan platform yang diizinkan sesuai ENUM di database
     private const PLATFORMS = ['PC', 'Mobile', 'Console', 'Cross-Platform'];
     private GameModel $model;
 
@@ -13,6 +15,7 @@ class GameViewModel extends BaseViewModel
         $this->model = $model;
     }
 
+    // Tampilkan halaman daftar game beserta kartu ringkasan dan fitur pencarian
     public function index(string $search = ''): string
     {
         $search = trim($search);
@@ -35,11 +38,13 @@ class GameViewModel extends BaseViewModel
         return $this->renderPage('Daftar Game — Esports Hub', 'game', $content);
     }
 
+    // Tampilkan form tambah game baru
     public function create(array $old = [], array $errors = []): string
     {
         return $this->renderForm('create', null, $old, $errors);
     }
 
+    // Tampilkan form ubah game dengan data lama terisi otomatis
     public function edit(int $id, array $old = [], array $errors = []): string
     {
         $game = $this->model->getById($id);
@@ -48,15 +53,18 @@ class GameViewModel extends BaseViewModel
             $this->redirect('game');
         }
 
+        // Kalau sebelumnya gagal validasi, pakai inputan terakhir user ($old)
         $data = !empty($old) ? $old : $game;
         return $this->renderForm('edit', $id, $data, $errors);
     }
 
+    // Proses simpan game baru dari POST form
     public function store(array $post): string
     {
         $data = $this->extractInput($post);
         $errors = $this->validate($data);
 
+        // Kalau ada yang salah, balikin ke form sambil nampilin pesan error
         if (!empty($errors)) {
             return $this->create($data, $errors);
         }
@@ -66,6 +74,7 @@ class GameViewModel extends BaseViewModel
         $this->redirect('game');
     }
 
+    // Proses simpan perubahan data game
     public function update(int $id, array $post): string
     {
         $existing = $this->model->getById($id);
@@ -86,6 +95,7 @@ class GameViewModel extends BaseViewModel
         $this->redirect('game');
     }
 
+    // Proses hapus game
     public function delete(int $id): never
     {
         $game = $this->model->getById($id);
@@ -94,6 +104,7 @@ class GameViewModel extends BaseViewModel
             $this->redirect('game');
         }
 
+        // Cegah hapus kalau game masih dipakai di tabel turnamen (ON DELETE RESTRICT)
         $usedCount = $this->model->countTurnamen($id);
         if ($usedCount > 0) {
             $this->setFlash(
@@ -108,6 +119,7 @@ class GameViewModel extends BaseViewModel
         $this->redirect('game');
     }
 
+    // Ambil dan rapikan (trim) inputan dari $_POST
     private function extractInput(array $post): array
     {
         return [
@@ -118,6 +130,7 @@ class GameViewModel extends BaseViewModel
         ];
     }
 
+    // Validasi input form game di sisi server sebelum masuk database
     private function validate(array $data, ?int $excludeId = null): array
     {
         $errors = [];
@@ -149,6 +162,7 @@ class GameViewModel extends BaseViewModel
         return $errors;
     }
 
+    // Render form tambah/ubah game sekaligus pasang nilai lama & pesan error kalau validasi gagal
     private function renderForm(string $mode, ?int $id, array $data, array $errors): string
     {
         $isEdit = $mode === 'edit';
@@ -193,6 +207,7 @@ class GameViewModel extends BaseViewModel
         );
     }
 
+    // Rakit baris <tr> untuk dimasukkan ke placeholder {{TABLE_ROWS}}
     private function buildTableRows(array $games, string $search): string
     {
         if (empty($games)) {
@@ -235,6 +250,7 @@ class GameViewModel extends BaseViewModel
         return $rows;
     }
 
+    // Tentukan warna badge berdasarkan jenis platform game
     private function platformBadgeClass(string $platform): string
     {
         return match ($platform) {

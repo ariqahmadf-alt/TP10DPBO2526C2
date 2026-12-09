@@ -1,14 +1,17 @@
 <?php
+// Model untuk query CRUD tabel pendaftaran (tabel relasi antara turnamen dan tim)
 
 class PendaftaranModel
 {
     private PDO $db;
 
+    // Terima objek koneksi PDO dari router
     public function __construct(PDO $db)
     {
         $this->db = $db;
     }
 
+    // Join ke turnamen, game, dan tim biar informasi di tabel lengkap
     public function getAll(string $search = ''): array
     {
         $sql = 'SELECT p.*,
@@ -24,6 +27,7 @@ class PendaftaranModel
                 INNER JOIN tim tm ON tm.id = p.id_tim';
         $params = [];
 
+        // Filter pencarian across turnamen, game, tim, tag, atau status bayar
         if ($search !== '') {
             $sql .= ' WHERE t.nama_turnamen LIKE :q1
                          OR g.nama_game LIKE :q2
@@ -47,6 +51,7 @@ class PendaftaranModel
         return $stmt->fetchAll();
     }
 
+    // Ambil satu data pendaftaran berdasarkan id
     public function getById(int $id): ?array
     {
         $stmt = $this->db->prepare('SELECT * FROM pendaftaran WHERE id = :id');
@@ -55,6 +60,7 @@ class PendaftaranModel
         return $row ?: null;
     }
 
+    // Pastikan satu tim tidak bisa daftar dua kali ke turnamen yang sama
     public function existsPair(int $idTurnamen, int $idTim, ?int $excludeId = null): bool
     {
         if ($excludeId !== null) {
@@ -80,6 +86,7 @@ class PendaftaranModel
         return (int) $stmt->fetchColumn() > 0;
     }
 
+    // Catat pendaftaran tim ke turnamen baru
     public function create(array $data): int
     {
         $stmt = $this->db->prepare(
@@ -95,6 +102,7 @@ class PendaftaranModel
         return (int) $this->db->lastInsertId();
     }
 
+    // Ubah data pendaftaran (misal update status bayar jadi Lunas)
     public function update(int $id, array $data): bool
     {
         $stmt = $this->db->prepare(
@@ -114,12 +122,14 @@ class PendaftaranModel
         ]);
     }
 
+    // Hapus data pendaftaran berdasarkan id
     public function delete(int $id): bool
     {
         $stmt = $this->db->prepare('DELETE FROM pendaftaran WHERE id = :id');
         return $stmt->execute([':id' => $id]);
     }
 
+    // Rekap jumlah pendaftaran berdasarkan status pembayaran
     public function getSummary(): array
     {
         $stmt = $this->db->query(

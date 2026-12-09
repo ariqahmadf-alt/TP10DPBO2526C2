@@ -1,12 +1,11 @@
 <?php
-/**
- * Entry point & router Esports Hub (MVVM Pure HTML View).
- * Menangani parameter request: entity & action, menginisialisasi Model & ViewModel,
- * lalu menampilkan hasil render HTML ke browser.
- */
+// Entry point & router utama aplikasi Esports Hub (MVVM Pure HTML View)
+// Semua request masuk lewat sini berdasarkan parameter entity & action
 
+// Mulai session buat nyimpan notifikasi flash antar halaman
 session_start();
 
+// Load koneksi database, seluruh Model, dan seluruh ViewModel
 require_once __DIR__ . '/config/database.php';
 
 require_once __DIR__ . '/Models/GameModel.php';
@@ -19,18 +18,21 @@ require_once __DIR__ . '/ViewModels/TurnamenViewModel.php';
 require_once __DIR__ . '/ViewModels/TimViewModel.php';
 require_once __DIR__ . '/ViewModels/PendaftaranViewModel.php';
 
+// Ambil parameter dari URL, default-nya buka halaman daftar turnamen
 $entity = $_GET['entity'] ?? 'turnamen';
 $action = $_GET['action'] ?? 'index';
 $id = isset($_GET['id']) && ctype_digit((string) $_GET['id']) ? (int) $_GET['id'] : 0;
 $search = (string) ($_GET['q'] ?? '');
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
+// Pastikan entity yang diminta valid, kalau ngaco balikin ke turnamen
 $allowedEntities = ['turnamen', 'game', 'tim', 'pendaftaran'];
 if (!in_array($entity, $allowedEntities, true)) {
     $entity = 'turnamen';
 }
 
 try {
+    // Siapkan koneksi DB dan semua model yang dibutuhkan
     $database = new Database();
     $pdo = $database->getConnection();
 
@@ -39,6 +41,7 @@ try {
     $timModel = new TimModel($pdo);
     $pendaftaranModel = new PendaftaranModel($pdo);
 
+    // Pilih ViewModel sesuai entity yang lagi dibuka
     $viewModel = match ($entity) {
         'game'        => new GameViewModel($gameModel),
         'turnamen'    => new TurnamenViewModel($turnamenModel, $gameModel),
@@ -46,11 +49,14 @@ try {
         'pendaftaran' => new PendaftaranViewModel($pendaftaranModel, $turnamenModel, $timModel),
     };
 
+    // Arahkan request ke method ViewModel (aksi ubah data wajib pakai POST)
     switch ($action) {
+        // Halaman form tambah data baru
         case 'create':
             echo $viewModel->create();
             break;
 
+        // Proses simpan data baru dari form
         case 'store':
             if ($method !== 'POST') {
                 header('Location: index.php?entity=' . urlencode($entity));
@@ -59,10 +65,12 @@ try {
             echo $viewModel->store($_POST);
             break;
 
+        // Halaman form edit berdasarkan id
         case 'edit':
             echo $viewModel->edit($id);
             break;
 
+        // Proses simpan perubahan data
         case 'update':
             if ($method !== 'POST') {
                 header('Location: index.php?entity=' . urlencode($entity));
@@ -71,6 +79,7 @@ try {
             echo $viewModel->update($id, $_POST);
             break;
 
+        // Proses hapus data (harus POST biar aman)
         case 'delete':
             if ($method !== 'POST') {
                 header('Location: index.php?entity=' . urlencode($entity));
@@ -79,12 +88,14 @@ try {
             $viewModel->delete($id);
             break;
 
+        // Default: tampilkan daftar data (mendukung pencarian ?q=...)
         case 'index':
         default:
             echo $viewModel->index($search);
             break;
     }
 } catch (PDOException $e) {
+    // Tampilkan halaman error yang rapi kalau koneksi/query database bermasalah
     http_response_code(500);
     $safeError = htmlspecialchars($e->getMessage(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     echo '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">'

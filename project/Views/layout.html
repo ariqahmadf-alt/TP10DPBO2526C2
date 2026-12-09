@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Master layout HTML murni buat semua halaman; placeholder {{...}} di-bind lewat BaseViewModel -->
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+    <!-- Header atas + menu navigasi utama 4 entitas -->
     <header class="topbar">
         <div class="container topbar-inner">
             <a href="index.php?entity=turnamen" class="brand">
@@ -26,11 +28,13 @@
         </div>
     </header>
 
+    <!-- Slot notifikasi flash dan konten utama dari masing-masing ViewModel -->
     <main class="container main-content">
         {{FLASH_MESSAGE}}
         {{CONTENT}}
     </main>
 
+    <!-- Footer sederhana dengan tahun otomatis dari ViewModel -->
     <footer class="footer">
         <div class="container footer-inner">
             <span>Esports Hub &bull; PHP Native MVVM (Pure HTML View)</span>

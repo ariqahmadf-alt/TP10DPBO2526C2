@@ -1,14 +1,17 @@
 <?php
+// Model untuk urusan query CRUD dan ringkasan data tabel game
 
 class GameModel
 {
     private PDO $db;
 
+    // Terima objek koneksi PDO dari router
     public function __construct(PDO $db)
     {
         $this->db = $db;
     }
 
+    // Ambil semua game sekaligus hitung dipakai di berapa turnamen
     public function getAll(string $search = ''): array
     {
         $sql = 'SELECT g.*, COUNT(t.id) AS jumlah_turnamen
@@ -16,6 +19,7 @@ class GameModel
                 LEFT JOIN turnamen t ON t.id_game = g.id';
         $params = [];
 
+        // Tambahkan filter kalau user lagi cari sesuatu
         if ($search !== '') {
             $sql .= ' WHERE g.nama_game LIKE :q1 OR g.genre LIKE :q2 OR g.platform LIKE :q3 OR g.publisher LIKE :q4';
             $like = '%' . $search . '%';
@@ -34,12 +38,14 @@ class GameModel
         return $stmt->fetchAll();
     }
 
+    // Versi ringan khusus buat isi dropdown di form turnamen
     public function getAllSimple(): array
     {
         $stmt = $this->db->query('SELECT id, nama_game, platform FROM game ORDER BY nama_game ASC');
         return $stmt->fetchAll();
     }
 
+    // Ambil satu data game berdasarkan id (balikin null kalau ga ketemu)
     public function getById(int $id): ?array
     {
         $stmt = $this->db->prepare('SELECT * FROM game WHERE id = :id');
@@ -48,6 +54,7 @@ class GameModel
         return $row ?: null;
     }
 
+    // Cek duplikat nama game (kalau lagi edit, id sendiri dilewati)
     public function existsByNama(string $nama, ?int $excludeId = null): bool
     {
         if ($excludeId !== null) {
@@ -60,6 +67,7 @@ class GameModel
         return (int) $stmt->fetchColumn() > 0;
     }
 
+    // Hitung jumlah turnamen yang masih pakai game ini (buat cegah hapus sembarangan)
     public function countTurnamen(int $id): int
     {
         $stmt = $this->db->prepare('SELECT COUNT(*) FROM turnamen WHERE id_game = :id');
@@ -67,6 +75,7 @@ class GameModel
         return (int) $stmt->fetchColumn();
     }
 
+    // Tambah data game baru lalu kembalikan id yang baru terbentuk
     public function create(array $data): int
     {
         $stmt = $this->db->prepare(
@@ -82,6 +91,7 @@ class GameModel
         return (int) $this->db->lastInsertId();
     }
 
+    // Update data game yang sudah ada sesuai id
     public function update(int $id, array $data): bool
     {
         $stmt = $this->db->prepare(
@@ -101,12 +111,14 @@ class GameModel
         ]);
     }
 
+    // Hapus data game berdasarkan id
     public function delete(int $id): bool
     {
         $stmt = $this->db->prepare('DELETE FROM game WHERE id = :id');
         return $stmt->execute([':id' => $id]);
     }
 
+    // Data statistik buat kartu ringkasan di atas tabel game
     public function getSummary(): array
     {
         $stmt = $this->db->query(
