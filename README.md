@@ -193,6 +193,8 @@ index.php?entity=<turnamen|game|tim|pendaftaran>&action=<index|create|store|edit
 
 Rekaman layar: [`dokumentasi/Dokumentasi_CRUD_Esport_HUB.mp4`](dokumentasi/Dokumentasi_CRUD_Esport_HUB.mp4)
 
+https://github.com/user-attachments/assets/0adb86ce-a8bc-4011-b443-e76d34b0b9d7
+
 Rekaman berdurasi 1 menit 30 detik ini memperlihatkan operasi CRUD lengkap pada 4 tabel (**Turnamen**, **Game**, **Tim**, dan **Pendaftaran**), fitur pencarian, validasi form, serta perilaku relasi antar tabel (`ON DELETE RESTRICT` dan `ON DELETE CASCADE`).
 
 | Waktu | Bagian | Yang Ditunjukkan |
